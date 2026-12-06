@@ -39,6 +39,9 @@ installed...With it, you can also write the performance-intensive parts
 of your applications in Vala and call them from Node.js and other
 languages."
 
+[gjs](https://gjs.guide/) -
+a runtime based on Mozilla SpiderMonkey, with builtin support for GObject Introspection, used by gnome-shell and other GNOME projects.
+
 ## 6.5.3. Lua
 
 [LGI](https://github.com/pavouk/lgi) provides runtime bindings for Lua

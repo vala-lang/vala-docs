@@ -39,20 +39,24 @@ installed...With it, you can also write the performance-intensive parts
 of your applications in Vala and call them from Node.js and other
 languages."
 
+[gjs](https://gjs.guide/) -
+a runtime based on Mozilla SpiderMonkey, with builtin support for GObject Introspection, used by gnome-shell and other GNOME projects.
+
 ## 6.5.3. Lua
 
-[LGI](https://github.com/pavouk/lgi) provides runtime bindings for Lua
-5.1+ and LuaJIT2. It uses libgirepository to read typelib files.
+[LuaGObject](https://github.com/vtrlx/LuaGObject/) provides runtime bindings for Lua
+5.1+ and LuaJIT. It uses libgirepository to read typelib files.
 
 There are alternative binding generators: lgob and LuiGI.
 [lgob](https://bitbucket.org/lucashnegri/lgob/src/master/) parses GIR
 files to generate Lua modules. LuiGI was an experimental dynamic binding
-generator. LGI should be used instead of LuiGI.
+generator. LuaGObject should be used instead of LuiGI.
 
--   [LGI](https://github.com/pavouk/lgi) - "LGI is
-    gobject-introspection based dynamic Lua binding to GObject based
-    libraries...LGI is tested and compatible with standard Lua 5.1, Lua
-    5.2, Lua 5.3 and LuaJIT2."
+-   [LGI](https://github.com/pavouk/lgi) -
+    "gobject-introspection based dynamic binding to GObject based libraries".
+    **Latest stable release was in 2017**, and it is not compatible with GTK 4.
+-   [LuaGObject](https://github.com/vtrlx/LuaGObject/) -
+    a maintained fork of LGI, supports GTK 4.
 -   [lgob](https://bitbucket.org/lucashnegri/lgob/src/master/) - "lgob
     provides bindings of GObject-based libraries (like GTK+ and
     WebKitGTK+), for Lua 5.1 / 5.2 / LuaJIT. It consists of a compiler

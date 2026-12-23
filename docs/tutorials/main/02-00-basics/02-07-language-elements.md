@@ -417,7 +417,7 @@ An enum can be declared inside a class
 ## 2.7.8. Flags
 
 Enums can be used like flags by using the `[Flags]` attribute on the enum definition.
-This allows you to combine the values using the `+` operator and check if a value is set using the `in` operator.
+Each value is then given its own bit (1, 2, 4 and so on). Combine values using the bitwise OR operator `|` and check if a value is set using the `in` operator.
 
 For example:
 
@@ -432,7 +432,7 @@ enum MyFlags {
 void main () {
     MyFlags flags;
 
-    flags = MyFlags.FLAG1 + MyFlags.FLAG3;
+    flags = MyFlags.FLAG1 | MyFlags.FLAG3;
 
     if (MyFlags.FLAG1 in flags)
         print ("FLAG1 is set");
@@ -443,13 +443,22 @@ void main () {
 }
 ```
 
-| Operator | Description |
-|----------|-------------|
-| `+=` | Adds flags to this |
-| `-=` | Removes flags from this |
-| `+` | Combines two flags. |
-| `-` | Subtracts the flags. |
-| `in` | Checks if a flag is set. |
+| Expression | Description |
+|------------|-------------|
+| `a \| b` | The flags set in either `a` or `b` |
+| `a & b` | The flags set in both `a` and `b` |
+| `a ^ b` | The flags set in exactly one of `a` and `b` |
+| `flags \|= a` | Adds the flags in `a` |
+| `flags &= ~a` | Removes the flags in `a` |
+| `a in flags` | Checks that every flag in `a` is set |
+
+::: warning
+
+Don't use `+`, `-`, `+=` or `-=` with flags. They do ordinary integer arithmetic,
+so adding a flag that is already set, or removing one that isn't, gives the wrong value.
+For example, `MyFlags.FLAG1 + MyFlags.FLAG1` is equal to `MyFlags.FLAG2`.
+
+:::
 
 
 ## 2.7.9. Classes
